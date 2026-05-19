@@ -8,7 +8,7 @@ This template keeps the full setup from the source repository:
 - publishable TypeScript package built with `tsdown`
 - `package.json` exports with `@repo/source` custom condition
 - playground app for local package development
-- Turbo task pipeline
+- Nx task pipeline
 - Vitest workspace
 - Changesets release setup
 - GitHub Actions workflows

@@ -24,8 +24,9 @@ yarn-error.log*
 /coverage
 *.lcov
 
-# Turbo
-.turbo
+# Nx
+.nx/cache
+.nx/workspace-data
 
 # OS
 .DS_Store
