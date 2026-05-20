@@ -1,23 +1,20 @@
 ---
-description: Analyze git status and create purpose-based atomic commits
-allowed-tools: Bash, Read, Write, TodoWrite, TodoRead
-argument-hint: "[scope] [--dry-run]"
+name: git-atomic-commit
+description: Analyze git status and create purpose-based atomic commits. Use when the user asks to commit changes, group changes into commits, generate commit messages, or preview a commit plan. Triggers include "커밋", "commit", "atomic commits", "commit plan", or any request to stage and commit current changes. Supports an optional scope path and a `--dry-run` preview mode. Groups files by logical purpose (not by directory or count) and matches the repo's detected commit style.
 ---
 
-# Git Commit Command
+# Git Commit Skill
 
 Create atomic, purpose-based commits from current changes.
 
-## Arguments
-
-$ARGUMENTS
+## Inputs
 
 - **scope** (optional): Limit to specific path(s)
 - **--dry-run** (optional): Preview commits without executing
 
 ## Instructions
 
-Load the **git-master** skill and execute in COMMIT mode:
+Load the **git-master** skill/agent and execute in COMMIT mode:
 
 1. **Context Gathering** (parallel):
    - `git status` - all changed files

@@ -1,31 +1,28 @@
 ---
-description: Create or update a draft PR with Summary and Test sections
-allowed-tools: Bash, Read, Write, Question
-argument-hint: "[--update | -u] [#PR_NUMBER]"
+name: git-draft-pr
+description: Create or update a draft GitHub PR with structured Summary and Test sections. Use when the user asks to open a draft pull request, write a PR description, or update an existing PR's body. Triggers include "PR 만들어", "draft PR", "create pull request", "PR 업데이트", or "pr -u". Supports CREATE mode (new draft PR) and UPDATE mode (`-u` flag, optionally with a PR number). Always creates PRs as drafts and asks the user for purpose and implementation details before composing the body.
 ---
 
-# Draft PR Command
+# Draft PR Skill
 
 Create a new draft PR or update an existing PR's description.
 
-## Arguments
-
-$ARGUMENTS
+## Inputs
 
 - **--update, -u** (optional): Update mode - modify existing PR
 - **#PR_NUMBER** (optional): Specific PR to update (with -u flag)
 
 ## Mode Selection
 
-| Command | Mode | Action |
-|---------|------|--------|
-| `/pr` | CREATE | Create new draft PR |
-| `/pr -u` | UPDATE | Update current branch's PR |
-| `/pr -u #123` | UPDATE | Update specific PR #123 |
+| Invocation | Mode | Action |
+|------------|------|--------|
+| (no flag) | CREATE | Create new draft PR |
+| `-u` | UPDATE | Update current branch's PR |
+| `-u #123` | UPDATE | Update specific PR #123 |
 
 ## Instructions
 
-### CREATE Mode (`/pr`)
+### CREATE Mode
 
 #### Step 1: Validate Git State
 
@@ -71,7 +68,7 @@ gh pr create --draft --title "$TITLE" --body "$BODY"
 
 ---
 
-### UPDATE Mode (`/pr -u`)
+### UPDATE Mode
 
 #### Step 1: Find PR
 

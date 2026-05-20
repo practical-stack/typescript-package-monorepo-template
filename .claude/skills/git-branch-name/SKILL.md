@@ -1,25 +1,24 @@
 ---
-description: Analyze task description and generate appropriate git branch name
-allowed-tools: Bash, Read
-argument-hint: "<description>"
+name: git-branch-name
+description: Analyze a task description and generate a conventional git branch name. Use when the user asks to create a branch, name a branch, or generate a branch name from a task description (Korean or English). Trigger phrases include "브랜치명", "branch name", "checkout -b", or any request to convert work context into a git branch identifier. Outputs `{type}/{kebab-case}` format and the ready-to-run `git checkout -b` command without executing it.
 ---
 
 # Git Branch Name Generator
 
 Analyze the current task or description and generate a conventional git branch name.
 
-## Arguments
+## Inputs
 
-$ARGUMENTS
+- **description** (required): Task description, work summary, or context to analyze.
 
-- **description** (required): Task description, work summary, or context to analyze
+If description is empty, ask the user for one before proceeding.
 
 ## Examples
 
 ```
-/git:branch 사용자 로그인 기능 추가
-/git:branch fix: 버튼 클릭 안되는 버그 수정
-/git:branch 현재 todo 분석해서 브랜치명 만들어줘
+사용자 로그인 기능 추가
+fix: 버튼 클릭 안되는 버그 수정
+현재 todo 분석해서 브랜치명 만들어줘
 ```
 
 ## Instructions
@@ -32,7 +31,7 @@ Parse the description to extract:
 - **Context**: Additional qualifiers if any
 
 If description says "현재 작업" or "current work":
-1. Read `todoread` for active tasks
+1. Read active tasks (TodoRead / TaskList)
 2. Check `git diff --stat` for changed files
 3. Infer branch purpose from context
 
@@ -99,8 +98,8 @@ git checkout -b feat/{description}
 Branch name 생성 실패: {reason}
 
 다음과 같이 설명을 추가해주세요:
-- /git:branch 사용자 인증 기능 추가
-- /git:branch fix: 로그인 버튼 오류
+- 사용자 인증 기능 추가
+- fix: 로그인 버튼 오류
 ```
 
 ## Naming Examples
@@ -124,9 +123,9 @@ Branch name 생성 실패: {reason}
 | No assumptions | Ask if description is empty |
 | Sanitize output | Remove all special characters |
 
-## Related Commands
+## Related Skills
 
-| Command | Purpose |
-|---------|---------|
-| `/git:commit` | Create atomic commits |
-| `/git:pr` | Create pull request |
+| Skill | Purpose |
+|-------|---------|
+| `git-atomic-commit` | Create atomic commits |
+| `git-draft-pr` | Create pull request |
